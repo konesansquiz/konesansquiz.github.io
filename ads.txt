@@ -1,0 +1,2 @@
+# Remplace pub-XXXXXXXXXXXXXXXX par ton identifiant d'éditeur AdSense (sans "ca-"), puis enregistre ce fichier à la racine du site.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

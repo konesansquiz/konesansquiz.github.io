@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KONESANS QUIZ</title>
+<meta name="description" content="KONESANS QUIZ : un jeu de quiz gratuit sur l’histoire d’Haïti et le calcul mental, en créole, français, anglais et espagnol.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%99%3C/text%3E%3C/svg%3E">
+<!-- ADSENSE : quand Google te donne ton code, enlève les marques de commentaire ci-dessous
+     et remplace ca-pub-XXXXXXXXXXXXXXXX par ton identifiant d’éditeur.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<style>
+/* ===== Couleurs (clair par défaut, sombre automatique) ===== */
+:root{--bg:#f3f5ff;--card:#fff;--tx:#0f1b4c;--mut:#52597f;--pri:#1d3fbb;--gold:#ffc83d;--ok:#12803c;--ko:#c62828;--bd:#d5daf2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1234;--card:#16205a;--tx:#f1f3ff;--mut:#aab2e0;--pri:#7f9bff;--ok:#4cd38a;--ko:#ff7b7b;--bd:#2b3880}}
+:root[data-theme="dark"]{--bg:#0b1234;--card:#16205a;--tx:#f1f3ff;--mut:#aab2e0;--pri:#7f9bff;--ok:#4cd38a;--ko:#ff7b7b;--bd:#2b3880}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.4}
+main{max-width:480px;margin:0 auto;padding:16px}
+.scr{display:none}.scr.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.calm *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1,h2{margin:0 0 8px;line-height:1.15}
+.logo{display:flex;flex-direction:column;align-items:center;margin:18px 0 22px;text-align:center}
+.coin{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58f,var(--gold) 55%,#d99a00);display:grid;place-items:center;font-size:40px;font-weight:900;color:#0f1b4c;box-shadow:0 6px 0 #b27d00;margin-bottom:14px}
+.logo h1{font-size:2rem;letter-spacing:.5px}.logo span{color:var(--mut)}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:56px;padding:12px 18px;width:100%;margin:0 0 12px;font-weight:700;color:#fff;background:var(--pri)}
+button:active{transform:scale(.98)}
+button.gold{background:var(--gold);color:#0f1b4c;box-shadow:0 4px 0 #b27d00}
+button.ghost{background:transparent;color:var(--tx);border:2px solid var(--bd)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.cats button{min-height:96px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-size:.95rem}
+.cats b{font-size:1.7rem}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mut);font-weight:600}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}
+.timer{font-weight:900;color:var(--tx)}
+.q{font-size:1.25rem;font-weight:700;margin:0 0 14px}
+.opt{background:var(--card);color:var(--tx);border:2px solid var(--bd);text-align:left;font-weight:600}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok);animation:pop .3s}
+.opt.ko{background:var(--ko);color:#fff;border-color:var(--ko);animation:shake .3s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#fb{border-left:6px solid var(--ok)}#fb.bad{border-left-color:var(--ko)}
+#fb strong{display:block;margin-bottom:4px}
+.big{font-size:3rem;font-weight:900;text-align:center;margin:6px 0}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)}
+.badge{display:flex;gap:10px;align-items:center;padding:8px 0}.badge.lock{opacity:.45}
+.badge em{font-style:normal;font-size:1.6rem}
+.ad{border:2px dashed var(--bd);border-radius:12px;padding:10px;text-align:center;color:var(--mut);font-size:.85rem;margin:8px 0 14px}
+label.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:600}
+label.row input{width:26px;height:26px}
+.warn{background:#fff3cd;color:#5a4300;border-radius:12px;padding:10px;margin-bottom:12px;font-size:.9rem}
+input.f,select.f{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);margin:6px 0 12px}
+.simu{background:#fff3cd;color:#5a4300;border-radius:12px;padding:10px;margin-bottom:12px;font-size:.9rem;font-weight:700}
+.msg{font-weight:700;margin:0 0 12px}
+main{padding-bottom:96px}
+.bonus{background:#0f8a6a}
+.ban{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;border-width:2px 0 0;background:var(--card);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button.part{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:8px}
+button.part b{font-size:1.4rem}button.part small{font-weight:600;font-size:.78rem}
+button.part.lock{background:var(--card);color:var(--tx);border:2px dashed var(--bd)}
+.lvl h2{font-size:1.1rem;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+<div id="warn" class="warn" hidden>Les données ne peuvent pas être enregistrées sur cet appareil. Le jeu reste jouable, mais votre progression sera perdue à la fermeture.</div>
+
+<!-- ACCUEIL -->
+<section id="home" class="scr on">
+  <div class="logo"><div class="coin" aria-hidden="true">K</div><h1>KONESANS<br>QUIZ</h1><span>Histoire d’Haïti et calcul mental</span></div>
+  <p class="top" style="justify-content:center;font-size:1.25rem">🪙&nbsp;<b class="goldv"></b></p>
+  <button class="gold" data-go="play">JOUER</button>
+  <button class="bonus" id="btnbonus">🎁 VIDÉO BONUS (+10 🪙)</button>
+  <p class="msg" id="hmsg" role="status"></p>
+  <button class="ghost" data-go="best">MON PROFIL</button>
+  <button class="ghost" data-go="set">PARAMÈTRES</button>
+  <button class="ghost" data-go="lang">🌐 LANGUE</button>
+  <p style="text-align:center;font-size:.85rem"><a href="about.html" style="color:var(--mut)">À propos</a> · <a href="privacy.html" style="color:var(--mut)">Politique de confidentialité</a></p>
+</section>
+
+<!-- NIVEAUX ET PARTIES -->
+<section id="map" class="scr">
+  <div class="top"><h2 style="margin:0">Niveaux</h2><span>🪙&nbsp;<b class="goldv"></b></span></div>
+  <p class="top" style="margin-top:0">Chaque bonne réponse = 5 🪙. Débloque une partie avec 50 🪙.</p>
+  <p class="msg" id="lmsg" role="status"></p>
+  <div id="mapbody"></div>
+  <div class="simu">Les pièces sont virtuelles : elles n’ont aucune valeur en argent et ne peuvent pas être retirées.</div>
+  <button class="ghost" data-go="home">RETOUR À L’ACCUEIL</button>
+</section>
+
+<!-- JEU -->
+<section id="game" class="scr">
+  <button class="ghost" id="back" style="min-height:44px;width:auto;padding:6px 16px;margin:0 0 10px">← RETOUR</button>
+  <div class="top"><span id="prog" style="font-size:.85rem"></span><span>🪙&nbsp;<b class="goldv"></b></span><span class="timer" id="time">20</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="card"><p class="q" id="qtxt"></p><div id="opts"></div></div>
+  <div id="fb" class="card" hidden><strong id="fbt"></strong><span id="fbx"></span></div>
+  <button id="next" class="gold" hidden>QUESTION SUIVANTE</button>
+</section>
+
+<!-- RÉSULTAT D’UNE PARTIE -->
+<section id="res" class="scr">
+  <h2 style="text-align:center">Partie terminée</h2>
+  <div class="big" id="rsc"></div>
+  <div class="card">
+    <div class="stat"><span>Bonnes réponses</span><b id="rgood"></b></div>
+    <div class="stat"><span>Pièces d’or gagnées</span><b id="rgain"></b></div>
+    <div class="stat" id="rbrow" hidden><span>Bonus du niveau</span><b id="rbonus"></b></div>
+  </div>
+  <p id="rmsg" style="text-align:center;font-weight:700"></p>
+  <div id="rbadges"></div>
+  <!-- PUB : interstitielle entre deux parties (démo, non fonctionnelle) -->
+  <div class="ad" id="ad-between">Emplacement publicitaire (entre deux parties) — démo, non fonctionnel</div>
+  <p class="msg" id="rnext" role="status" style="text-align:center"></p>
+  <button class="gold" id="rgo">CONTINUER</button>
+  <button id="rredo">REJOUER CETTE PARTIE</button>
+  <button class="ghost" data-go="map">NIVEAUX</button>
+  <button class="ghost" data-go="home">RETOUR À L’ACCUEIL</button>
+</section>
+
+<!-- PARTIE EN COURS -->
+<section id="pause" class="scr">
+  <h2>Partie en cours</h2><p class="top" id="pinfo"></p>
+  <button class="gold" id="pgo">CONTINUER</button>
+  <button id="pnew">RECOMMENCER</button>
+  <button class="ghost" data-go="map">NIVEAUX</button>
+  <button class="ghost" data-go="home">RETOUR À L’ACCUEIL</button>
+</section>
+
+<!-- VIDÉO RÉCOMPENSÉE (TEST) -->
+<section id="vid" class="scr">
+  <div class="simu">PUBLICITÉ DE TEST : vidéo fictive, aucun revenu réel.</div>
+  <div class="big" id="vsec"></div>
+  <button class="ghost" id="vclose">FERMER</button>
+</section>
+
+<!-- PROFIL -->
+<section id="best" class="scr">
+  <h2>Mon profil</h2>
+  <div class="card">
+    <div class="stat"><span>Pièces d’or</span><b id="bgold"></b></div>
+    <div class="stat"><span>Pièces gagnées au total</span><b id="bearn"></b></div>
+    <div class="stat"><span>Parties jouées</span><b id="bgames"></b></div>
+    <div class="stat"><span>Parties complétées</span><b id="bdone"></b></div>
+  </div>
+  <h2>Badges</h2><div class="card" id="bbadges"></div>
+  <button class="ghost" data-go="home">RETOUR À L’ACCUEIL</button>
+</section>
+
+<!-- LANGUE -->
+<section id="lang" class="scr">
+  <h2>Langue</h2>
+  <div id="langgrid">
+    <button data-l="ht">🇭🇹 Kreyòl ayisyen</button>
+    <button data-l="fr">🇫🇷 Français</button>
+    <button data-l="en">🇬🇧 English</button>
+    <button data-l="es">🇪🇸 Español</button>
+  </div>
+  <button class="ghost" data-go="home">RETOUR À L’ACCUEIL</button>
+</section>
+
+<!-- PARAMÈTRES -->
+<section id="set" class="scr">
+  <h2>Paramètres</h2>
+  <div class="card">
+    <label class="row">Sons <input type="checkbox" id="optsnd"></label>
+    <label class="row">Réduire les animations <input type="checkbox" id="optcalm"></label>
+    <label class="row">Langue
+      <select id="optlang" style="font:inherit;padding:8px;border-radius:10px"><option value="fr">Français</option><option value="ht">Kreyòl ayisyen</option><option value="en">English</option><option value="es">Español</option></select></label>
+  </div>
+  <button class="ghost" data-go="home">RETOUR À L’ACCUEIL</button>
+</section>
+</main>
+<!-- PUB : bannière en bas de l’écran (démo, non fonctionnelle) -->
+<div id="ban" class="ad ban">Bannière publicitaire — démo, non fonctionnelle</div>
+
+<script>
+"use strict";
+/* ============ 1. LANGUES ============ */
+/* Clé = texte français. Valeurs = [créole, anglais, espagnol]. */
+const TR={
+"Teste ta culture générale":["Teste kilti jeneral ou","Test your general knowledge","Pon a prueba tu cultura general"],
+"JOUER":["JWE","PLAY","JUGAR"],
+"CHOISIR UNE CATÉGORIE":["CHWAZI YON KATEGORI","CHOOSE A CATEGORY","ELEGIR UNA CATEGORÍA"],
+"MEILLEUR SCORE":["MEYÈ SKÒ","BEST SCORE","MEJOR PUNTUACIÓN"],
+"PARAMÈTRES":["PARAMÈT","SETTINGS","AJUSTES"],
+"🌐 LANGUE":["🌐 LANG","🌐 LANGUAGE","🌐 IDIOMA"],
+"🎁 VIDÉO BONUS (+1 pièce)":["🎁 VIDEYO BONIS (+1 pyès)","🎁 BONUS VIDEO (+1 coin)","🎁 VÍDEO DE BONO (+1 moneda)"],
+"Catégories":["Kategori","Categories","Categorías"],
+"Carte bancaire":["Kat labank","Bank card","Tarjeta bancaria"],
+"4 derniers chiffres de ta carte":["4 dènye chif kat ou a","Last 4 digits of your card","Últimos 4 dígitos de tu tarjeta"],
+"Ne saisis jamais le numéro complet de ta carte ici.":["Pa janm mete nimewo konplè kat ou a isit la.","Never enter your full card number here.","Nunca introduzcas aquí el número completo de tu tarjeta."],
+"Entre les 4 derniers chiffres de ta carte.":["Mete 4 dènye chif kat ou a.","Enter the last 4 digits of your card.","Introduce los últimos 4 dígitos de tu tarjeta."],
+"MES PIÈCES":["PYÈS MWEN YO","MY COINS","MIS MONEDAS"],
+"Les pièces sont virtuelles : elles n’ont aucune valeur en argent et ne peuvent pas être retirées.":["Pyès yo vityèl : yo pa gen okenn valè an lajan epi yo pa ka retire.","Coins are virtual: they have no cash value and cannot be withdrawn.","Las monedas son virtuales: no tienen valor en dinero y no se pueden retirar."],
+"À propos":["Konsènan jwèt la","About","Acerca de"],
+"Politique de confidentialité":["Politik konfidansyalite","Privacy policy","Política de privacidad"],
+"RETOUR À L’ACCUEIL":["RETOUNEN NAN MENI","BACK TO MENU","VOLVER AL MENÚ"],
+"← RETOUR":["← RETOUNEN","← BACK","← VOLVER"],
+"Score :":["Skò :","Score:","Puntos:"],
+"Score":["Skò","Score","Puntos"],
+"Partie terminée":["Pati fini","Game over","Partida terminada"],
+"Bonnes réponses":["Bon repons","Correct answers","Respuestas correctas"],
+"Réussite":["Pousantaj reyisit","Success rate","Aciertos"],
+"Meilleur score":["Pi bon skò","Best score","Mejor puntuación"],
+"Pièces d’or gagnées":["Pyès lò ou genyen","Gold coins earned","Monedas de oro ganadas"],
+"REJOUER":["JWE ANKÒ","PLAY AGAIN","JUGAR DE NUEVO"],
+"Mon profil":["Pwofil mwen","My profile","Mi perfil"],
+"Points cumulés":["Pwen total","Total points","Puntos acumulados"],
+"Parties jouées":["Pati jwe","Games played","Partidas jugadas"],
+"Niveau":["Nivo","Level","Nivel"],
+"Badges":["Badj","Badges","Insignias"],
+"Paramètres":["Paramèt","Settings","Ajustes"],
+"Sons":["Son","Sounds","Sonidos"],
+"Réduire les animations":["Redwi animasyon yo","Reduce animations","Reducir animaciones"],
+"Langue":["Lang","Language","Idioma"],
+"Mes pièces d’or":["Pyès lò mwen yo","My gold coins","Mis monedas de oro"],
+"SIMULATION : cette page enregistre une demande, mais aucun argent n’est envoyé sur MonCash ou NatCash.":["SIMULASYON : paj sa a anrejistre yon demann, men pa gen lajan ki voye sou MonCash oswa NatCash.","SIMULATION: this page records a request, but no money is sent to MonCash or NatCash.","SIMULACIÓN: esta página registra una solicitud, pero no se envía dinero a MonCash ni NatCash."],
+"Convertir mon solde en :":["Konvèti solde mwen an :","Convert my balance to:","Convertir mi saldo a:"],
+"Taux indicatifs, ils peuvent changer.":["To endikatif, yo ka chanje.","Indicative rates; they may change.","Tasas indicativas; pueden cambiar."],
+"Service":["Sèvis","Service","Servicio"],
+"Numéro de téléphone (8 chiffres)":["Nimewo telefòn (8 chif)","Phone number (8 digits)","Número de teléfono (8 dígitos)"],
+"Nombre de pièces à retirer":["Kantite pyès pou retire","Number of coins to withdraw","Número de monedas a retirar"],
+"DEMANDER LE RETRAIT":["MANDE RETRÈ","REQUEST WITHDRAWAL","SOLICITAR RETIRO"],
+"Mes demandes":["Demann mwen yo","My requests","Mis solicitudes"],
+"Aucune demande pour l’instant.":["Poko gen demann.","No requests yet.","Aún no hay solicitudes."],
+"CONTINUER":["KONTINYE","CONTINUE","CONTINUAR"],
+"Emplacement publicitaire (entre deux niveaux) — démo, non fonctionnel":["Espas piblisite (ant de nivo) — demo, pa fonksyone","Ad space (between levels) — demo, not functional","Espacio publicitario (entre niveles) — demostración, no funcional"],
+"Emplacement publicitaire (entre deux parties) — démo, non fonctionnel":["Espas piblisite (ant de pati) — demo, pa fonksyone","Ad space (between games) — demo, not functional","Espacio publicitario (entre partidas) — demostración, no funcional"],
+"Bannière publicitaire — démo, non fonctionnelle":["Bànyè piblisite — demo, pa fonksyone","Advertising banner — demo, not functional","Banner publicitario — demostración, no funcional"],
+"Partie en cours":["Pati an kou","Game in progress","Partida en curso"],
+"RECOMMENCER":["REKÒMANSE","RESTART","REINICIAR"],
+"PUBLICITÉ DE TEST : vidéo fictive, aucun revenu réel.":["PIBLISITE TÈS : fo videyo, pa gen revni reyèl.","TEST AD: fake video, no real revenue.","ANUNCIO DE PRUEBA: vídeo ficticio, sin ingresos reales."],
+"FERMER":["FÈMEN","CLOSE","CERRAR"],
+"Les données ne peuvent pas être enregistrées sur cet appareil. Le jeu reste jouable, mais votre progression sera perdue à la fermeture.":["Done yo pa ka anrejistre sou aparèy sa a. Ou ka jwe toujou, men pwogrè w ap pèdi lè w fèmen.","Data cannot be saved on this device. You can still play, but your progress will be lost when you close the game.","No se pueden guardar los datos en este dispositivo. Puedes jugar, pero perderás tu progreso al cerrar."],
+"Chaque niveau compte 25 questions quand toutes les catégories sont mélangées (JOUER). Une seule catégorie contient moins de questions.":["Chak nivo gen 25 kesyon lè tout kategori yo melanje (JWE). Yon sèl kategori gen mwens kesyon.","Each level has 25 questions when all categories are mixed (PLAY). A single category has fewer questions.","Cada nivel tiene 25 preguntas cuando se mezclan todas las categorías (JUGAR). Una sola categoría tiene menos preguntas."],
+"Culture générale":["Kilti jeneral","General knowledge","Cultura general"],
+"Géographie":["Jewografi","Geography","Geografía"],
+"Sciences":["Syans","Science","Ciencias"],
+"Mathématiques":["Matematik","Mathematics","Matemáticas"],
+"Histoire":["Istwa","History","Historia"],
+"Animaux et nature":["Bèt ak lanati","Animals and nature","Animales y naturaleza"],
+"Langue française":["Lang kreyòl","English language","Lengua española"],
+"Culture haïtienne":["Kilti ayisyen","Haitian culture","Cultura haitiana"],
+"Premier pas":["Premye pa","First step","Primer paso"],
+"Sans faute":["San fot","Flawless","Sin errores"],
+"Centurion":["Santenye","Centurion","Centurión"],
+"Joueur fidèle":["Jwè fidèl","Loyal player","Jugador fiel"],
+"Terminer une partie":["Fini yon pati","Finish a game","Terminar una partida"],
+"Une partie sans aucune erreur":["Yon pati san okenn erè","A game with no mistakes","Una partida sin errores"],
+"Atteindre 100 points cumulés":["Rive nan 100 pwen total","Reach 100 total points","Alcanzar 100 puntos acumulados"],
+"Jouer 5 parties":["Jwe 5 pati","Play 5 games","Jugar 5 partidas"],
+"facile":["fasil","easy","fácil"],
+"moyen":["mwayen","medium","medio"],
+"difficile":["difisil","hard","difícil"],
+"⏱️ Temps écoulé !":["⏱️ Tan fini !","⏱️ Time’s up!","⏱️ ¡Se acabó el tiempo!"],
+"✅ Bonne réponse ! +10 points":["✅ Bon repons ! +10 pwen","✅ Correct! +10 points","✅ ¡Correcto! +10 puntos"],
+"❌ Mauvaise réponse":["❌ Move repons","❌ Wrong answer","❌ Respuesta incorrecta"],
+"QUESTION SUIVANTE":["KESYON KI SIVAN","NEXT QUESTION","SIGUIENTE PREGUNTA"],
+"VOIR MON SCORE":["WÈ SKÒ MWEN","SEE MY SCORE","VER MI PUNTUACIÓN"],
+"Parfait ! Quel champion !":["Pafè ! Ala chanpyon !","Perfect! What a champion!","¡Perfecto! ¡Qué campeón!"],
+"Très bien joué, continue !":["Ou jwe byen anpil, kontinye !","Well played, keep going!","¡Muy bien jugado, sigue así!"],
+"Pas mal ! Encore une partie ?":["Pa mal ! Ankò yon lòt pati ?","Not bad! Another game?","¡No está mal! ¿Otra partida?"],
+"Ne lâche pas, tu vas progresser !":["Pa lage, w ap pwogrese !","Don’t give up, you’ll improve!","¡No te rindas, vas a mejorar!"],
+"Nouveau badge":["Nouvo badj","New badge","Nueva insignia"],
+"terminé !":["fini !","completed!","¡completado!"],
+"Tu passes au niveau":["Ou pase nan nivo","You move on to level","Pasas al nivel"],
+"Question":["Kesyon","Question","Pregunta"],
+"MON ARGENT":["LAJAN MWEN","MY MONEY","MI DINERO"],
+"Minimum":["Minimòm","Minimum","Mínimo"],
+"pièces":["pyès","coins","monedas"],
+"pièce":["pyès","coin","moneda"],
+"gagnée tous les":["ou jwenn chak","earned every","se gana cada"],
+"points":["pwen","points","puntos"],
+"Entre un numéro à 8 chiffres.":["Mete yon nimewo 8 chif.","Enter an 8-digit number.","Introduce un número de 8 dígitos."],
+"Le minimum est de":["Minimòm lan se","The minimum is","El mínimo es"],
+"Tu n’as pas assez de pièces.":["Ou pa gen ase pyès.","You don’t have enough coins.","No tienes suficientes monedas."],
+"Demande enregistrée (simulation). Aucun argent n’a été envoyé.":["Demann anrejistre (simulasyon). Pa gen lajan ki voye.","Request recorded (simulation). No money was sent.","Solicitud registrada (simulación). No se envió dinero."],
+"🎁 Bonus reçu : +1 pièce !":["🎁 Ou resevwa yon bonis : +1 pyès !","🎁 Bonus received: +1 coin!","🎁 ¡Bono recibido: +1 moneda!"],
+"Aucun bonus : la vidéo n’a pas été terminée ou n’est pas disponible.":["Pa gen bonis : videyo a pa fini oswa li pa disponib.","No bonus: the video wasn’t finished or isn’t available.","Sin bono: el vídeo no se terminó o no está disponible."],
+"Gourde haïtienne":["Goud ayisyen","Haitian gourde","Gourde haitiano"],
+"Peso dominicain":["Peso dominikèn","Dominican peso","Peso dominicano"],
+"Peso mexicain":["Peso meksiken","Mexican peso","Peso mexicano"],
+"Peso colombien":["Peso kolonbyen","Colombian peso","Peso colombiano"],
+"Peso argentin":["Peso ajantin","Argentine peso","Peso argentino"],
+"Peso chilien":["Peso chilyen","Chilean peso","Peso chileno"],
+"Dollar canadien":["Dola kanadyen","Canadian dollar","Dólar canadiense"],
+"Histoire d’Haïti et calcul mental":["Istwa Ayiti ak kalkil mantal","Haitian history and mental math","Historia de Haití y cálculo mental"],
+"🎁 VIDÉO BONUS (+10 🪙)":["🎁 VIDEYO BONIS (+10 🪙)","🎁 BONUS VIDEO (+10 🪙)","🎁 VÍDEO DE BONO (+10 🪙)"],
+"🎁 Bonus reçu : +10 🪙 !":["🎁 Ou resevwa yon bonis : +10 🪙 !","🎁 Bonus received: +10 🪙!","🎁 ¡Bono recibido: +10 🪙!"],
+"MON PROFIL":["PWOFIL MWEN","MY PROFILE","MI PERFIL"],
+"Niveaux":["Nivo yo","Levels","Niveles"],
+"Chaque bonne réponse = 5 🪙. Débloque une partie avec 50 🪙.":["Chak bon repons = 5 🪙. Delòk yon pati ak 50 🪙.","Each correct answer = 5 🪙. Unlock a part with 50 🪙.","Cada respuesta correcta = 5 🪙. Desbloquea una parte con 50 🪙."],
+"légende":["lejand","legend","leyenda"],
+"Partie":["Pati","Part","Parte"],
+"✅ Bonne réponse ! +5 🪙":["✅ Bon repons ! +5 🪙","✅ Correct! +5 🪙","✅ ¡Correcto! +5 🪙"],
+"Bonus du niveau":["Bonis nivo a","Level bonus","Bono del nivel"],
+"REJOUER CETTE PARTIE":["REJWE PATI SA A","REPLAY THIS PART","REPETIR ESTA PARTE"],
+"NIVEAUX":["NIVO YO","LEVELS","NIVELES"],
+"Prochaine partie dans":["Pwochen pati a nan","Next part in","Próxima parte en"],
+"DÉBLOQUER":["DELÒK","UNLOCK","DESBLOQUEAR"],
+"Débloquer cette partie pour":["Delòk pati sa a pou","Unlock this part for","Desbloquear esta parte por"],
+"Il te faut":["Ou bezwen","You need","Necesitas"],
+"Tu en as":["Ou genyen","You have","Tienes"],
+"Joue une partie pour gagner plus de pièces.":["Jwe yon pati pou genyen plis pyès.","Play a part to earn more coins.","Juega una parte para ganar más monedas."],
+"Bravo ! Tu as terminé tous les niveaux.":["Bravo ! Ou fini tout nivo yo.","Well done! You finished all the levels.","¡Bravo! Terminaste todos los niveles."],
+"Pièces d’or":["Pyès lò","Gold coins","Monedas de oro"],
+"Pièces gagnées au total":["Pyès ou genyen an total","Total coins earned","Monedas ganadas en total"],
+"Parties complétées":["Pati ou fini","Parts completed","Partes completadas"],
+"Gagner 100 pièces d’or au total":["Genyen 100 pyès lò an total","Earn 100 gold coins in total","Ganar 100 monedas de oro en total"]
+};
+let LANG="fr";
+const IDX={ht:0,en:1,es:2};
+function t(s){const v=TR[s];return(LANG==="fr"||!v)?s:v[IDX[LANG]]}
+const ORIG=new WeakMap(); /* mémorise le texte français de chaque morceau de texte de la page */
+function applyLang(){
+ document.documentElement.lang=LANG;
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){
+  if(n.parentNode.closest("script,#langgrid"))continue;
+  let o=ORIG.get(n);const tx=n.nodeValue.trim();
+  if(o===undefined){if(!tx||!Object.prototype.hasOwnProperty.call(TR,tx))continue;o=tx;ORIG.set(n,o)}
+  n.nodeValue=n.nodeValue.replace(tx,()=>t(o));
+ }
+}
+
+/* ============ 2. RÈGLES DU JEU (modifiables) ============ */
+const OR_PAR_REPONSE=5;  /* pièces gagnées par bonne réponse */
+const COUT=50;           /* pièces pour débloquer une partie */
+const BONUS_VIDEO=10;    /* pièces données par la vidéo bonus */
+const NIV=[{id:"f",n:"facile",parts:3},{id:"m",n:"moyen",parts:3},{id:"d",n:"difficile",parts:3},{id:"l",n:"légende",parts:1}];
+const NB_QUESTIONS=12, NB_LEGENDE=10, HIST_PAR_PARTIE=4; /* le reste de chaque partie = calcul mental */
+
+/* ============ 3. QUESTIONS D’HISTOIRE D’HAÏTI (depuis 1804) ============ */
+/* Format : [énoncé, [4 choix], index de la bonne réponse, explication]. 12 par niveau (4 par partie), 4 pour la légende. */
+const HIST={
+f:[["Qui a proclamé l’indépendance d’Haïti le 1er janvier 1804 ?",["Toussaint Louverture","Jean-Jacques Dessalines","Alexandre Pétion","Henri Christophe"],1,"Dessalines a proclamé l’indépendance aux Gonaïves."],
+["En quelle année Haïti est-il devenu indépendant ?",["1791","1803","1804","1825"],2,"Haïti a proclamé son indépendance le 1er janvier 1804."],
+["Quelle est la capitale d’Haïti ?",["Cap-Haïtien","Port-au-Prince","Les Cayes","Jacmel"],1,"Port-au-Prince est la capitale."],
+["Quel jour célèbre-t-on la Fête du drapeau ?",["1er janvier","18 mai","14 juillet","7 février"],1,"Le 18 mai rappelle la création du drapeau en 1803."],
+["Quel plat mange-t-on traditionnellement le 1er janvier en Haïti ?",["Griot","Soupe joumou","Diri ak djondjon","Legim"],1,"La soupe joumou symbolise la liberté."],
+["Quel est le nom de l’hymne national d’Haïti ?",["La Marseillaise","La Dessalinienne","La Toussaint","La Haïtienne"],1,"La Dessalinienne est l’hymne national, en l’honneur de Dessalines."],
+["Quelle est la monnaie d’Haïti ?",["Le peso","Le dollar haïtien","La gourde","Le franc"],2,"La gourde est la monnaie nationale."],
+["Quelle est la devise d’Haïti ?",["Liberté, Égalité, Fraternité","L’union fait la force","Dieu, Patrie, Liberté","Travail et progrès"],1,"La devise est « L’union fait la force »."],
+["Qui a fait construire la Citadelle Laferrière ?",["Dessalines","Pétion","Henri Christophe","Boyer"],2,"Henri Christophe l’a fait bâtir après l’indépendance."],
+["Qu’est-ce qui rend Haïti unique en 1804 ?",["Première république noire indépendante","Première monarchie des Caraïbes","Première colonie espagnole","Première république socialiste"],0,"Haïti est la première république noire indépendante du monde."],
+["Quelles sont les deux langues officielles d’Haïti ?",["Créole et français","Créole et anglais","Français et espagnol","Créole et espagnol"],0,"Le créole et le français sont les langues officielles."],
+["En quelle année a eu lieu le grand tremblement de terre à Port-au-Prince ?",["2004","2008","2010","2016"],2,"Le séisme a eu lieu le 12 janvier 2010."]],
+m:[["Qui fut le premier empereur d’Haïti ?",["Henri Christophe","Jean-Jacques Dessalines","Faustin Soulouque","Alexandre Pétion"],1,"Dessalines s’est fait couronner empereur Jacques Ier en 1804."],
+["En quelle année Dessalines a-t-il été assassiné ?",["1804","1806","1810","1820"],1,"Il a été tué au Pont-Rouge en octobre 1806."],
+["Qui dirigea la République du Sud après 1806 ?",["Alexandre Pétion","Jean-Pierre Boyer","Henri Christophe","Faustin Soulouque"],0,"Pétion fut élu président de la République du Sud en 1807."],
+["Qui devint roi du Nord d’Haïti en 1811 ?",["Dessalines","Pétion","Henri Christophe","Boyer"],2,"Henri Christophe devint le roi Henri Ier."],
+["Quel président a réunifié le pays en 1820 ?",["Jean-Pierre Boyer","Alexandre Pétion","Faustin Soulouque","Nissage Saget"],0,"Boyer réunifia le Nord et le Sud après la mort de Christophe."],
+["En 1915, quel pays a occupé Haïti ?",["La France","Les États-Unis","Le Canada","L’Espagne"],1,"Les Marines américains ont débarqué en 1915."],
+["Qui dirigea la résistance des Cacos contre l’occupation américaine ?",["Charlemagne Péralte","Jacques Roumain","François Duvalier","Dumarsais Estimé"],0,"Charlemagne Péralte fut tué en 1919."],
+["En quelle année l’occupation américaine a-t-elle pris fin ?",["1924","1934","1944","1957"],1,"Les derniers Marines sont partis en 1934."],
+["Qui fut élu président d’Haïti en 1957 ?",["Paul Magloire","François Duvalier","Dumarsais Estimé","Jean-Claude Duvalier"],1,"François Duvalier (Papa Doc) fut élu en 1957."],
+["Quand Jean-Claude Duvalier a-t-il quitté le pouvoir ?",["1971","1986","1990","1994"],1,"Il a quitté le pays en février 1986."],
+["Qui fut le premier président démocratiquement élu en 1990 ?",["René Préval","Jean-Bertrand Aristide","Michel Martelly","Leslie Manigat"],1,"Aristide fut élu en décembre 1990."],
+["En quelle année a eu lieu le séisme dans le sud d’Haïti, près des Cayes ?",["2016","2018","2021","2023"],2,"Le séisme du 14 août 2021 a frappé le Sud du pays."]],
+d:[["Quelle somme la France a-t-elle exigée d’Haïti en 1825 ?",["50 millions de francs","90 millions de francs","150 millions de francs","300 millions de francs"],2,"La « dette de l’indépendance » fut fixée à 150 millions de francs."],
+["En quelle année cette dette fut-elle réduite à 90 millions de francs ?",["1830","1838","1848","1862"],1,"Un traité de 1838 la réduisit à 90 millions."],
+["Quel président fut chassé par la révolution de Praslin en 1843 ?",["Boyer","Pétion","Soulouque","Salomon"],0,"Boyer quitta le pouvoir en 1843."],
+["En quelle année la partie orientale de l’île a-t-elle proclamé son indépendance d’Haïti ?",["1822","1844","1865","1915"],1,"La République dominicaine est née le 27 février 1844."],
+["Qui se fit proclamer empereur Faustin Ier en 1849 ?",["Faustin Soulouque","Fabre Geffrard","Sylvain Salnave","Florvil Hyppolite"],0,"Soulouque régna comme empereur de 1849 à 1859."],
+["Quelle banque fut fondée en 1880 sous le président Salomon ?",["La Banque nationale d’Haïti","La Banque de la République d’Haïti","La Banque mondiale","La Banque centrale"],0,"La Banque nationale d’Haïti fut créée en 1880."],
+["Quel président américain était en poste lors du débarquement des Marines en 1915 ?",["Woodrow Wilson","Theodore Roosevelt","Franklin Roosevelt","Herbert Hoover"],0,"Woodrow Wilson était président des États-Unis en 1915."],
+["Quel dirigeant dominicain a ordonné le massacre de 1937 ?",["Rafael Trujillo","Joaquín Balaguer","Juan Bosch","Ulises Heureaux"],0,"Rafael Trujillo ordonna le massacre de 1937."],
+["Quelle milice fut créée par François Duvalier ?",["Les Cacos","Les Tontons Macoutes","Les Piquets","Les Zenglendos"],1,"Les Tontons Macoutes (VSN) servaient son régime."],
+["Qui fut la première femme présidente (provisoire) d’Haïti, en 1990 ?",["Ertha Pascal-Trouillot","Michèle Bennett","Marie-Claude Calvin","Mirlande Manigat"],0,"Ertha Pascal-Trouillot fut présidente provisoire en 1990."],
+["Quelle constitution a reconnu officiellement le créole comme langue officielle ?",["1805","1918","1957","1987"],3,"La Constitution de 1987 reconnaît le créole."],
+["Quelle opération américaine a ramené Aristide au pouvoir en 1994 ?",["Opération Tempête du désert","Opération Uphold Democracy","Opération Just Cause","Opération Restore Hope"],1,"L’opération Uphold Democracy eut lieu en septembre 1994."]],
+l:[["Qui fut élu premier président de la République du Sud en 1807 ?",["Alexandre Pétion","Jean-Pierre Boyer","Henri Christophe","André Rigaud"],0,"Pétion fut élu par le Sénat en 1807."],
+["En quelle année les États-Unis ont-ils reconnu officiellement Haïti ?",["1804","1825","1862","1915"],2,"Les États-Unis ont reconnu Haïti en 1862."],
+["Comment s’appelait Le Cap-Haïtien sous Henri Christophe ?",["Cap-Henri","Port-Royal","Henriville","Sans-Souci"],0,"On l’appelait Cap-Henri."],
+["Quel abolitionniste américain fut ministre des États-Unis en Haïti à partir de 1889 ?",["Frederick Douglass","Booker T. Washington","W. E. B. Du Bois","Martin Delany"],0,"Frederick Douglass fut ministre des États-Unis en Haïti."]]
+};
+/* Traductions des questions : TQ[langue][niveau][n°] = [énoncé, "choix1|choix2|choix3|choix4", explication].
+   "" = garder les choix français. Sans traduction, la question reste en français. */
+const TQ={ht:{
+f:[["Ki moun ki te pwoklame endepandans Ayiti 1ye janvye 1804 ?","","Desalin te pwoklame endepandans lan nan Gonayiv."],
+["Ki ane Ayiti te vin endepandan ?","","Ayiti te pwoklame endepandans li 1ye janvye 1804."],
+["Ki kapital Ayiti ?","Kap-Ayisyen|Pòtoprens|Okay|Jakmèl","Pòtoprens se kapital la."],
+["Ki jou yo fete Drapo ?","1ye janvye|18 me|14 jiyè|7 fevriye","18 me raple kreyasyon drapo a an 1803."],
+["Ki manje tradisyonèl yo manje 1ye janvye an Ayiti ?","~|Soup joumou|~|~","Soup joumou senbolize libète."],
+["Ki non im nasyonal Ayiti a ?","Lamarseyez|Desalinyèn|Tousenyèn|Ayisyèn","Desalinyèn se im nasyonal la, an onè Desalin."],
+["Ki monnen Ayiti ?","Peso a|Dola ayisyen an|Goud la|Fran an","Goud la se monnen nasyonal la."],
+["Ki deviz Ayiti ?","Libète, Egalite, Fratènite|Inyon fè fòs|Bondye, Patri, Libète|Travay ak pwogrè","Devi a se « Inyon fè fòs »."],
+["Ki moun ki te fè bati Sitadèl Laferyè ?","","Anri Kristòf te fè bati l apre endepandans lan."],
+["Kisa ki fè Ayiti inik an 1804 ?","Premye repiblik nwa endepandan|Premye monachi nan Karayib la|Premye koloni panyòl|Premye repiblik sosyalis","Ayiti se premye repiblik nwa endepandan nan mond lan."],
+["Ki de lang ofisyèl Ayiti ?","Kreyòl ak franse|Kreyòl ak angle|Franse ak panyòl|Kreyòl ak panyòl","Kreyòl la ak franse se lang ofisyèl yo."],
+["Ki ane gwo tranblemanntè a te frape Pòtoprens ?","","Tranblemanntè a te fèt 12 janvye 2010."]],
+m:[["Ki moun ki te premye anperè Ayiti ?","","Desalin te kouwone anperè Jak 1ye an 1804."],
+["Ki ane yo te touye Desalin ?","","Yo te touye l nan Pon Wouj an oktòb 1806."],
+["Ki moun ki te dirije Repiblik Sid la apre 1806 ?","","Petyon te eli prezidan Repiblik Sid la an 1807."],
+["Ki moun ki te vin wa Nò Ayiti an 1811 ?","","Anri Kristòf te vin wa Anri 1ye."],
+["Ki prezidan ki te reyini peyi a an 1820 ?","","Boyer te reyini Nò ak Sid apre lanmò Kristòf."],
+["An 1915, ki peyi ki te okipe Ayiti ?","Lafrans|Etazini|Kanada|Espay","Marin ameriken yo te debake an 1915."],
+["Ki moun ki te dirije rezistans Kako yo kont okipasyon ameriken an ?","","Charlemagne Péralte te mouri an 1919."],
+["Ki ane okipasyon ameriken an te fini ?","","Dènye marin yo te kite an 1934."],
+["Ki moun yo te eli prezidan an 1957 ?","","François Duvalier (Papa Doc) te eli an 1957."],
+["Ki lè Jean-Claude Duvalier te kite pouvwa a ?","","Li te kite peyi a an fevriye 1986."],
+["Ki moun ki te premye prezidan eli demokratikman an 1990 ?","","Aristide te eli an desanm 1990."],
+["Ki ane tranblemanntè nan sid Ayiti a, toupre Okay, te fèt ?","","Tranblemanntè 14 out 2021 la te frape Sid la."]],
+d:[["Ki kantite lajan Lafrans te egzije nan men Ayiti an 1825 ?","50 milyon fran|90 milyon fran|150 milyon fran|300 milyon fran","« Dèt endepandans lan » te fikse a 150 milyon fran."],
+["Ki ane yo te rediki dèt sa a a 90 milyon fran ?","","Yon trete an 1838 te rediki l a 90 milyon."],
+["Ki prezidan ki te chase pa revolisyon Praslin an 1843 ?","","Boyer te kite pouvwa a an 1843."],
+["Ki ane pati lès zile a te pwoklame endepandans li kont Ayiti ?","","Repiblik Dominikèn te fèt 27 fevriye 1844."],
+["Ki moun ki te fè yo pwoklame l anperè Faustin 1ye an 1849 ?","","Soulouque te renye kòm anperè soti 1849 rive 1859."],
+["Ki bank yo te fonde an 1880 anba prezidan Salomon ?","Bank Nasyonal Ayiti a|Bank Repiblik Ayiti a|Bank Mondyal la|Bank Santral la","Bank Nasyonal Ayiti a te kreye an 1880."],
+["Ki prezidan ameriken ki te an pozisyon lè marin yo te debake an 1915 ?","","Woodrow Wilson te prezidan Etazini an 1915."],
+["Ki chèf dominiken ki te bay lòd masak 1937 la ?","","Rafael Trujillo te bay lòd masak 1937 la."],
+["Ki milis François Duvalier te kreye ?","Kako yo|Tonton Makout yo|Piket yo|Zenglendo yo","Tonton Makout yo (VSN) te sèvi rejim li an."],
+["Ki moun ki te premye fanm prezidan (pwovizwa) Ayiti, an 1990 ?","","Ertha Pascal-Trouillot te prezidan pwovizwa an 1990."],
+["Ki konstitisyon ki te rekonèt kreyòl kòm lang ofisyèl ?","","Konstitisyon 1987 la rekonèt kreyòl la."],
+["Ki operasyon ameriken ki te retounen Aristide nan pouvwa an 1994 ?","","Operasyon Uphold Democracy te fèt an septanm 1994."]],
+l:[["Ki moun yo te eli premye prezidan Repiblik Sid la an 1807 ?","","Petyon te eli pa Sena a an 1807."],
+["Ki ane Etazini te rekonèt Ayiti ofisyèlman ?","","Etazini te rekonèt Ayiti an 1862."],
+["Ki non yo te bay Kap-Ayisyen anba Anri Kristòf ?","Kap-Anri|Pò-Wayal|Anrivil|Sans-Souci","Yo te rele l Kap-Anri."],
+["Ki abolisyonis ameriken ki te minis Etazini an Ayiti apati 1889 ?","","Frederick Douglass te minis Etazini an Ayiti."]]
+}};
+function tq(q){ /* renvoie la question dans la langue choisie */
+ const r=LANG!=="fr"&&TQ[LANG]&&TQ[LANG][q[5]]&&TQ[LANG][q[5]][q[6]];
+ if(!r)return{q:q[0],o:q[1],e:q[3]};
+ const o=r[1]?r[1].split("|"):[];
+ return{q:r[0],o:q[1].map((x,k)=>(o[k]===undefined||o[k]==="~")?x:o[k]),e:r[2]};
+}
+
+/* ============ 4. CALCUL MENTAL (généré automatiquement, sans traduction nécessaire) ============ */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const GEN={
+f:[()=>{const a=ri(10,60),b=ri(10,40);return[a+" + "+b,a+b]},
+   ()=>{const a=ri(30,99),b=ri(10,a-5);return[a+" − "+b,a-b]},
+   ()=>{const a=ri(2,5),b=ri(2,9);return[a+" × "+b,a*b]},
+   ()=>{const b=ri(2,5),c=ri(2,10);return[(b*c)+" ÷ "+b,c]}],
+m:[()=>{const a=ri(6,12),b=ri(6,12);return[a+" × "+b,a*b]},
+   ()=>{const a=ri(120,480),b=ri(30,190);return[a+" + "+b,a+b]},
+   ()=>{const p=[10,20,25,50][ri(0,3)],n=ri(2,12)*20;return[p+" % de "+n,p*n/100]},
+   ()=>{const b=ri(6,12),c=ri(6,12);return[(b*c)+" ÷ "+b,c]},
+   ()=>{const a=ri(11,15);return[a+"²",a*a]}],
+d:[()=>{const a=ri(12,25),b=ri(3,9);return[a+" × "+b,a*b]},
+   ()=>{const p=[15,20,30,40,75][ri(0,4)],n=ri(2,10)*20;return[p+" % de "+n,p*n/100]},
+   ()=>{const a=ri(300,900),b=ri(120,299);return[a+" − "+b,a-b]},
+   ()=>{const a=ri(16,25);return[a+"²",a*a]},
+   ()=>{const a=ri(3,9),b=ri(3,9),c=ri(5,30);return[a+" × "+b+" + "+c,a*b+c]}],
+l:[()=>{const a=ri(13,19),b=ri(11,19);return[a+" × "+b,a*b]},
+   ()=>{const a=ri(2,9)*10+5;return[a+"²",a*a]},
+   ()=>{const a=ri(12,48);return[a+" × 25",a*25]},
+   ()=>{const p=[12,35,45,65][ri(0,3)],n=ri(2,8)*100;return[p+" % de "+n,p*n/100]},
+   ()=>{const a=ri(11,29),b=ri(11,29),c=ri(3,9);return["("+a+" + "+b+") × "+c,(a+b)*c]},
+   ()=>{const a=ri(12,20),b=ri(5,11);return[a+"² − "+b+"²",a*a-b*b]}]
+};
+function choixCalcul(v){ /* 4 réponses possibles dont la bonne */
+ const s=new Set([v]);
+ const g=Math.max(2,Math.round(v*0.1));
+ melanger([1,-1,2,-2,10,-10,5,-5,g,-g]).forEach(x=>{if(s.size<4&&v+x>=0)s.add(v+x)});
+ for(let k=3;s.size<4;k++)s.add(v+k);
+ const a=melanger([...s]);return[a.map(String),a.indexOf(v)];
+}
+function genCalcul(l,n){
+ const vus=new Set(),out=[];let essais=0;
+ while(out.length<n&&essais++<200){
+  const g=GEN[l][ri(0,GEN[l].length-1)],r=g();
+  if(vus.has(r[0]))continue;vus.add(r[0]);
+  const c=choixCalcul(r[1]);
+  out.push([r[0]+" = ?",c[0],c[1],r[0]+" = "+r[1],"c","calcul",0]);
+ }
+ return out;
+}
+
+/* ============ 5. SAUVEGARDE (localStorage sécurisé) ============ */
+let stOk=true;
+function lire(){try{return JSON.parse(localStorage.getItem("kq1")||"{}")}catch(e){stOk=false;return {}}}
+let S=Object.assign({gold:0,earned:0,games:0,correct:0,parts:{},bonus:{},badges:[],sound:true,calm:false},lire());
+S.parts.f1=Object.assign({open:true},S.parts.f1);S.parts.f2=Object.assign({open:true},S.parts.f2); /* parties gratuites */
+const $=id=>document.getElementById(id);
+function sauver(){try{localStorage.setItem("kq1",JSON.stringify(S))}catch(e){stOk=false;$("warn").hidden=false}}
+if(!stOk)$("warn").hidden=false;
+function majGold(){document.querySelectorAll(".goldv").forEach(e=>{e.textContent=S.gold})}
+
+/* ============ 6. SONS ============ */
+let ac;
+function bip(f,d){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+
+/* ============ 7. PUBLICITÉS (à remplacer par un vrai réseau) ============ */
+/* GOOGLE ADSENSE : remplis ces deux valeurs après l’approbation de ton site (vide = emplacements de démonstration) */
+const ADSENSE_ID="";   /* exemple : "ca-pub-1234567890123456" */
+const ADSENSE_SLOT=""; /* numéro du bloc d’annonces « bannière » créé dans AdSense */
+const PUB_TEST=true;   /* METTRE false quand un vrai réseau de vidéos récompensées est branché */
+const Pub={
+ banniere(){
+  if(!ADSENSE_ID||!ADSENSE_SLOT)return;
+  try{
+   $("ban").className="ban";
+   $("ban").innerHTML='<ins class="adsbygoogle" style="display:block;min-height:50px" data-ad-client="'+ADSENSE_ID+'" data-ad-slot="'+ADSENSE_SLOT+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+   (window.adsbygoogle=window.adsbygoogle||[]).push({});
+   document.querySelectorAll(".ad").forEach(e=>{e.hidden=true});
+  }catch(e){}
+ },
+ entreParties(){/* À FAIRE : publicité entre deux parties (jamais pendant une question) */},
+ recompensee(){
+  /* Vrai réseau : accorder la récompense seulement après confirmation de la fin de la vidéo. */
+  if(!PUB_TEST)return Promise.resolve(false);
+  return new Promise(res=>{ /* TEST : faux compte à rebours de 5 s, sans revenu réel */
+   let s=5;show("vid");$("vsec").textContent=s;
+   const t2=setInterval(()=>{s--;$("vsec").textContent=s;if(s<=0){clearInterval(t2);res(true)}},1000);
+   $("vclose").onclick=()=>{clearInterval(t2);res(false)};
+  });
+ }
+};
+
+/* ============ 8. ÉCRANS ============ */
+let G=null,tm=null,auto=null,SUIV=null;
+function show(id){
+ document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
+ if(id!=="game")clearInterval(tm);
+ if(id!=="res")clearInterval(auto);
+ if(id==="map")drawMap();
+ if(id==="best")fillBest();
+ if(id!=="home")$("hmsg").textContent="";
+ $("ban").hidden=(id==="game"||id==="vid");
+ majGold();applyLang();window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;g==="play"?lancer():show(g)});
+
+/* ============ 9. NIVEAUX ET PARTIES ============ */
+function ouverte(id){return !!(S.parts[id]&&S.parts[id].open)}
+function drawMap(){
+ $("lmsg").textContent="";
+ $("mapbody").innerHTML=NIV.map(L=>{
+  let h='<div class="card lvl"><h2>'+t("Niveau")+" "+t(L.n)+(S.bonus[L.id]?" ⭐":"")+'</h2><div class="parts">';
+  for(let p=1;p<=L.parts;p++){
+   const id=L.id+p,o=S.parts[id]||{},tot=L.id==="l"?NB_LEGENDE:NB_QUESTIONS;
+   h+='<button class="part'+(o.open?"":" lock")+'" data-l="'+L.id+'" data-p="'+p+'"><b>'+(L.id==="l"?"👑":p)+'</b><small>'+(!o.open?"🔒 "+COUT+" 🪙":(o.best!==undefined?"✅ "+o.best+"/"+tot:"▶"))+'</small></button>';
+  }
+  return h+"</div></div>";
+ }).join("");
+}
+$("mapbody").onclick=e=>{const b=e.target.closest("button.part");if(b)jouer(b.dataset.l,+b.dataset.p)};
+function info(txt){$("lmsg").textContent=txt;$("rnext").textContent=txt}
+function jouer(l,p){ /* lance une partie, ou propose de la débloquer */
+ const id=l+p;
+ if(!ouverte(id)){
+  if(S.gold<COUT){info(t("Il te faut")+" "+COUT+" 🪙. "+t("Tu en as")+" "+S.gold+". "+t("Joue une partie pour gagner plus de pièces."));return}
+  if(!confirm(t("Débloquer cette partie pour")+" "+COUT+" 🪙 ?"))return;
+  S.gold-=COUT;S.parts[id]=Object.assign(S.parts[id]||{},{open:true});sauver();majGold();
+ }
+ demarrer(l,p);
+}
+function demarrer(l,p){
+ const h=HIST[l].map((q,i)=>[q[0],q[1],q[2],q[3],"h",l,i]);
+ const part=l==="l"?h:h.slice((p-1)*HIST_PAR_PARTIE,p*HIST_PAR_PARTIE);
+ const total=l==="l"?NB_LEGENDE:NB_QUESTIONS;
+ G={l:l,p:p,list:melanger(part.concat(genCalcul(l,total-part.length))),i:0,good:0,gain:0,lock:false,t:20,done:false};
+ show("game");poser();
+}
+function lancer(){ /* bouton JOUER : reprendre la partie en cours ou choisir une partie */
+ if(G&&!G.done){$("pinfo").textContent=t("Niveau")+" "+t(NIV.find(x=>x.id===G.l).n)+" · "+t("Partie")+" "+G.p+" · "+(G.i+1)+" / "+G.list.length;show("pause")}
+ else show("map");
+}
+$("pgo").onclick=()=>{show("game");if(!G.lock){clearInterval(tm);tm=setInterval(tic,1000)}};
+$("pnew").onclick=()=>demarrer(G.l,G.p);
+$("back").onclick=()=>show("home"); /* la partie reste en mémoire, le chrono s’arrête */
+
+function poser(){
+ clearInterval(tm);G.lock=false;G.t=20;
+ const q=G.list[G.i],v=tq(q),L=NIV.find(x=>x.id===G.l);
+ $("prog").textContent=t("Niveau")+" "+t(L.n)+" · "+t("Partie")+" "+G.p+" · "+(G.i+1)+" / "+G.list.length;
+ $("qtxt").textContent=v.q;
+ $("opts").innerHTML="";
+ G.opts=melanger(v.o.map((x,k)=>({x,k})));
+ G.opts.forEach((o,n)=>{const b=document.createElement("button");b.className="opt";b.textContent=o.x;b.onclick=()=>repondre(n);$("opts").appendChild(b)});
+ $("fb").hidden=true;$("next").hidden=true;majTemps();
+ tm=setInterval(tic,1000);
+}
+function tic(){G.t--;majTemps();if(G.t<=0)repondre(-1)}
+function majTemps(){$("time").textContent=G.t;$("bar").style.width=(G.t/20*100)+"%"}
+function repondre(n){
+ if(G.lock)return;G.lock=true;clearInterval(tm);
+ const q=G.list[G.i],btns=$("opts").children;
+ const bon=n>=0&&G.opts[n].k===q[2];
+ G.opts.forEach((o,k)=>{if(o.k===q[2])btns[k].classList.add("ok")});
+ if(n>=0&&!bon)btns[n].classList.add("ko");
+ [...btns].forEach(b=>b.disabled=true);
+ if(bon){G.good++;G.gain+=OR_PAR_REPONSE;S.gold+=OR_PAR_REPONSE;S.earned+=OR_PAR_REPONSE;sauver();majGold();bip(740,.15)}else bip(180,.3);
+ $("fb").className="card"+(bon?"":" bad");$("fb").hidden=false;
+ $("fbt").textContent=t(n===-1?"⏱️ Temps écoulé !":(bon?"✅ Bonne réponse ! +5 🪙":"❌ Mauvaise réponse"));
+ $("fbx").textContent=tq(q).e;
+ $("next").textContent=t(G.i===G.list.length-1?"VOIR MON SCORE":"QUESTION SUIVANTE");
+ $("next").hidden=false;
+}
+$("next").onclick=()=>{
+ if(!G||!G.lock)return;$("next").hidden=true;G.lock=false;
+ if(G.i>=G.list.length-1)return fin();
+ G.i++;poser();
+};
+/* Pause si l’application passe en arrière-plan */
+document.addEventListener("visibilitychange",()=>{
+ if(!G||!$("game").classList.contains("on"))return;
+ if(document.hidden)clearInterval(tm);else if(!G.lock){clearInterval(tm);tm=setInterval(tic,1000)}
+});
+
+/* ============ 10. FIN D’UNE PARTIE ============ */
+const BADGES=[{id:"first",e:"🥇",n:"Premier pas",d:"Terminer une partie"},{id:"ace",e:"🌟",n:"Sans faute",d:"Une partie sans aucune erreur"},
+{id:"pts",e:"🪙",n:"Centurion",d:"Gagner 100 pièces d’or au total"},{id:"five",e:"🔥",n:"Joueur fidèle",d:"Jouer 5 parties"}];
+function fin(){
+ G.done=true;clearInterval(tm);
+ const L=NIV.find(x=>x.id===G.l),n=G.list.length,id=G.l+G.p;
+ const o=S.parts[id]=Object.assign(S.parts[id]||{},{open:true});o.best=Math.max(o.best||0,G.good);
+ S.games++;S.correct+=G.good;
+ /* Bonus de niveau : calculé quand toutes les parties du niveau sont terminées (50 % = 20, 80 % = 50, 100 % = 80) */
+ let bonus=0;
+ const bests=[];for(let p=1;p<=L.parts;p++)bests.push((S.parts[L.id+p]||{}).best);
+ if(bests.every(x=>x!==undefined)){
+  const tot=L.id==="l"?NB_LEGENDE:NB_QUESTIONS*L.parts,pct=bests.reduce((a,b)=>a+b,0)/tot*100;
+  const b=pct>=100?80:pct>=80?50:pct>=50?20:0,prev=S.bonus[L.id]||0;
+  if(b>prev){bonus=b-prev;S.bonus[L.id]=b;S.gold+=bonus;S.earned+=bonus}
+ }
+ const neufs=[],ok={first:true,ace:G.good===n,pts:S.earned>=100,five:S.games>=5};
+ BADGES.forEach(b=>{if(ok[b.id]&&!S.badges.includes(b.id)){S.badges.push(b.id);neufs.push(b)}});
+ sauver();
+ const pct=Math.round(G.good/n*100);
+ $("rsc").textContent=G.good+" / "+n;$("rgood").textContent=pct+" %";
+ $("rgain").textContent="+"+G.gain+" 🪙";
+ $("rbrow").hidden=!bonus;$("rbonus").textContent="+"+bonus+" 🪙";
+ $("rmsg").textContent=t(pct===100?"Parfait ! Quel champion !":pct>=70?"Très bien joué, continue !":pct>=40?"Pas mal ! Encore une partie ?":"Ne lâche pas, tu vas progresser !");
+ $("rbadges").innerHTML=neufs.map(b=>'<div class="card badge"><em>'+b.e+'</em><div><b>'+t("Nouveau badge")+" : "+t(b.n)+'</b><br>'+t(b.d)+'</div></div>').join("");
+ /* Partie suivante : automatique si elle est déjà ouverte */
+ const i=NIV.indexOf(L);
+ SUIV=G.p<L.parts?{l:G.l,p:G.p+1}:(NIV[i+1]?{l:NIV[i+1].id,p:1}:null);
+ clearInterval(auto);Pub.entreParties();show("res");
+ if(!SUIV){$("rgo").hidden=true;$("rnext").textContent=t("Bravo ! Tu as terminé tous les niveaux.")}
+ else if(ouverte(SUIV.l+SUIV.p)){
+  $("rgo").hidden=false;$("rgo").textContent=t("CONTINUER");let c=6;
+  const maj=()=>{$("rnext").textContent=t("Prochaine partie dans")+" "+c+" s"};maj();
+  auto=setInterval(()=>{c--;if(c<=0){clearInterval(auto);jouer(SUIV.l,SUIV.p)}else maj()},1000);
+ }else{
+  $("rgo").hidden=false;$("rgo").textContent=t("DÉBLOQUER")+" ("+COUT+" 🪙)";
+  $("rnext").textContent=S.gold>=COUT?"":t("Il te faut")+" "+COUT+" 🪙. "+t("Tu en as")+" "+S.gold+". "+t("Joue une partie pour gagner plus de pièces.");
+ }
+}
+$("rgo").onclick=()=>{clearInterval(auto);if(SUIV)jouer(SUIV.l,SUIV.p)};
+$("rredo").onclick=()=>{clearInterval(auto);jouer(G.l,G.p)};
+
+/* ============ 11. PROFIL ============ */
+function fillBest(){
+ $("bgold").textContent=S.gold;$("bearn").textContent=S.earned;$("bgames").textContent=S.games;
+ $("bdone").textContent=Object.values(S.parts).filter(x=>x.best!==undefined).length+" / 10";
+ $("bbadges").innerHTML=BADGES.map(b=>'<div class="badge'+(S.badges.includes(b.id)?'':' lock')+'"><em>'+(S.badges.includes(b.id)?b.e:'🔒')+'</em><div><b>'+b.n+'</b><br>'+b.d+'</div></div>').join("");
+}
+
+/* ============ 12. VIDÉO BONUS, LANGUE ET PARAMÈTRES ============ */
+$("btnbonus").onclick=async()=>{
+ const ok=await Pub.recompensee();
+ show("home");
+ if(ok){S.gold+=BONUS_VIDEO;S.earned+=BONUS_VIDEO;sauver();majGold();$("hmsg").textContent=t("🎁 Bonus reçu : +10 🪙 !")}
+ else $("hmsg").textContent=t("Aucun bonus : la vidéo n’a pas été terminée ou n’est pas disponible.");
+};
+function refreshQ(){ /* met à jour la question affichée si la langue change */
+ if(!G||G.done)return;
+ const v=tq(G.list[G.i]);$("qtxt").textContent=v.q;
+ [...$("opts").children].forEach((b,n)=>{b.textContent=v.o[G.opts[n].k]});
+ if(G.lock)$("fbx").textContent=v.e;
+}
+function setLang(l){LANG=l;S.lang=l;sauver();$("optlang").value=l;applyLang();refreshQ()}
+document.querySelectorAll("#langgrid [data-l]").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);show("home")});
+$("optlang").onchange=e=>setLang(e.target.value);
+function appliquerOptions(){document.body.classList.toggle("calm",!!S.calm);$("optsnd").checked=!!S.sound;$("optcalm").checked=!!S.calm}
+$("optsnd").onchange=e=>{S.sound=e.target.checked;sauver()};
+$("optcalm").onchange=e=>{S.calm=e.target.checked;appliquerOptions();sauver()};
+LANG=(IDX[S.lang]!==undefined||S.lang==="fr")?S.lang:"fr";$("optlang").value=LANG;
+appliquerOptions();majGold();applyLang();Pub.banniere();
+</script>
+</body>
+</html>
