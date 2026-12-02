@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KONESANS QUIZ</title>
 <meta name="description" content="KONESANS QUIZ : un jeu de quiz gratuit sur l’histoire d’Haïti et le calcul mental, en créole, français, anglais et espagnol.">
@@ -496,10 +497,11 @@ function bip(f,d){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.
 /* GOOGLE ADSENSE : remplis ces deux valeurs après l’approbation de ton site (vide = emplacements de démonstration) */
 const ADSENSE_ID="";   /* exemple : "ca-pub-1234567890123456" */
 const ADSENSE_SLOT=""; /* numéro du bloc d’annonces « bannière » créé dans AdSense */
-const PUB_TEST=true;   /* METTRE false quand un vrai réseau de vidéos récompensées est branché */
+const PUB_ACTIVE=!!(ADSENSE_ID&&ADSENSE_SLOT); /* vrai seulement quand AdSense est configuré */
+const PUB_TEST=false;  /* true = vidéo bonus de TEST (ne pas publier). Le bouton est caché quand c’est false. */
 const Pub={
  banniere(){
-  if(!ADSENSE_ID||!ADSENSE_SLOT)return;
+  if(!PUB_ACTIVE){document.querySelectorAll(".ad").forEach(e=>{e.hidden=true});return}
   try{
    $("ban").className="ban";
    $("ban").innerHTML='<ins class="adsbygoogle" style="display:block;min-height:50px" data-ad-client="'+ADSENSE_ID+'" data-ad-slot="'+ADSENSE_SLOT+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
@@ -528,7 +530,7 @@ function show(id){
  if(id==="map")drawMap();
  if(id==="best")fillBest();
  if(id!=="home")$("hmsg").textContent="";
- $("ban").hidden=(id==="game"||id==="vid");
+ $("ban").hidden=(id==="game"||id==="vid"||!PUB_ACTIVE);
  majGold();applyLang();window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;g==="play"?lancer():show(g)});
@@ -679,7 +681,7 @@ function appliquerOptions(){document.body.classList.toggle("calm",!!S.calm);$("o
 $("optsnd").onchange=e=>{S.sound=e.target.checked;sauver()};
 $("optcalm").onchange=e=>{S.calm=e.target.checked;appliquerOptions();sauver()};
 LANG=(IDX[S.lang]!==undefined||S.lang==="fr")?S.lang:"fr";$("optlang").value=LANG;
-appliquerOptions();majGold();applyLang();Pub.banniere();
+appliquerOptions();majGold();applyLang();Pub.banniere();$("btnbonus").hidden=!PUB_TEST;
 </script>
 </body>
 </html>
